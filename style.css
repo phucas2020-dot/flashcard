@@ -1,0 +1,384 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.app {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 750px;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+/* Nav */
+.nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 12px;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 10px;
+    background: #e0e0e0;
+    color: #333;
+    font-weight: bold;
+}
+
+.nav-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+/* Page */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    color: #222;
+    margin-top: 0;
+}
+
+h3 {
+    color: #444;
+    margin-top: 20px;
+}
+
+/* Chủ đề */
+.topic-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.topic-label {
+    font-weight: bold;
+    color: #444;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.topic-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.topic-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #e0e0e0;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.topic-chip:hover {
+    background: #d0d0d0;
+}
+
+.topic-chip.active {
+    background: #667eea;
+    color: white;
+    border-color: #5568d3;
+}
+
+/* Tạo chủ đề */
+.create-topic-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.create-topic-bar input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.create-topic-bar input:focus {
+    outline: none;
+    border-color: #28a745;
+}
+
+.create-topic-bar button {
+    background: #28a745;
+    white-space: nowrap;
+}
+
+.create-topic-bar button:hover {
+    background: #218838;
+}
+
+/* Form */
+.add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.add-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.add-form input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #667eea;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #5568d3;
+}
+
+/* Danh sách từ */
+.word-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.word-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.word-item:last-child {
+    border-bottom: none;
+}
+
+.word-item .word-info {
+    flex: 1;
+}
+
+.word-item .word-en {
+    font-weight: bold;
+    color: #333;
+}
+
+.word-item .word-vi {
+    color: #666;
+    margin-left: 8px;
+}
+
+.word-item .word-topic {
+    background: #667eea;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    margin-left: 8px;
+}
+
+.word-item .delete-btn {
+    background: #dc3545;
+    padding: 4px 10px;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+.word-item .delete-btn:hover {
+    background: #c82333;
+}
+
+/* Flashcard */
+.flashcard {
+    perspective: 1000px;
+    width: 100%;
+    height: 220px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    border: 2px solid #ddd;
+}
+
+.flashcard-front {
+    background: #667eea;
+    color: white;
+}
+
+.flashcard-back {
+    background: #f093fb;
+    color: white;
+    transform: rotateY(180deg);
+    font-size: 18px;
+}
+
+.flashcard-back p {
+    font-size: 15px;
+    font-weight: normal;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.speak-btn {
+    margin-top: 10px;
+    padding: 6px 12px;
+    font-size: 18px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.controls span {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Quiz */
+.quiz-card {
+    background: #f8f9fa;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.quiz-progress {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.quiz-card h2 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.quiz-card input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+#quizResult {
+    font-weight: bold;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* Quiz done */
+#quizDone {
+    text-align: center;
+    padding: 20px;
+}
+
+#wrongList {
+    text-align: left;
+    margin: 15px 0;
+    padding: 10px;
+    background: #fff3cd;
+    border-radius: 8px;
+    border: 1px solid #ffeaa7;
+}
+
+#wrongList h4 {
+    margin: 0 0 10px 0;
+    color: #856404;
+}
+
+.wrong-item {
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+.wrong-item strong {
+    color: #dc3545;
+}
+
+.reset-btn {
+    background: #dc3545;
+    margin-top: 15px;
+}
+
+.reset-btn:hover {
+    background: #c82333;
+}

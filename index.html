@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Của Tôi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Thanh điều hướng -->
+        <nav class="nav">
+            <button class="nav-btn active" onclick="showPage('page-add')">➕ Thêm từ</button>
+            <button class="nav-btn" onclick="showPage('page-study')">🃏 Học</button>
+            <button class="nav-btn" onclick="showPage('page-quiz')">📝 Kiểm tra</button>
+        </nav>
+
+        <!-- ================= PAGE 1: THÊM TỪ ================= -->
+        <div id="page-add" class="page active">
+            <h2>➕ Thêm từ mới</h2>
+
+            <!-- Tạo chủ đề -->
+            <div class="create-topic-bar">
+                <input type="text" id="newTopicInput" placeholder="Nhập tên chủ đề mới..."
+                       onkeydown="if(event.key==='Enter') createTopic()">
+                <button onclick="createTopic()">Tạo chủ đề</button>
+            </div>
+
+            <!-- Chọn chủ đề để thêm từ -->
+            <div class="topic-section">
+                <div class="topic-label">Đang thêm vào:</div>
+                <div class="topic-chips" id="addTopicChips"></div>
+            </div>
+
+            <!-- Form thêm từ -->
+            <div class="add-form">
+                <input type="text" id="wordInput" placeholder="Từ tiếng Anh...">
+                <input type="text" id="meaningInput" placeholder="Nghĩa tiếng Việt...">
+                <input type="text" id="exampleInput" placeholder="Ví dụ (không bắt buộc)...">
+                <button onclick="addWord()">➕ Thêm từ</button>
+            </div>
+
+            <!-- Danh sách từ đã thêm -->
+            <h3>Danh sách từ vựng</h3>
+            <div id="wordList" class="word-list"></div>
+
+            <button class="reset-btn" onclick="resetData()">🗑️ Xóa tất cả từ vựng</button>
+        </div>
+
+        <!-- ================= PAGE 2: HỌC ================= -->
+        <div id="page-study" class="page">
+            <h2>🃏 Học Flashcard</h2>
+
+            <div class="topic-section">
+                <div class="topic-label">Chủ đề:</div>
+                <div class="topic-chips" id="studyTopicChips"></div>
+            </div>
+
+            <div class="flashcard" onclick="flipCard()">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <span id="cardWord">Chưa có từ nào</span>
+                        <button class="speak-btn" onclick="event.stopPropagation(); speakWord()">🔊</button>
+                    </div>
+                    <div class="flashcard-back">
+                        <span id="cardMeaning">Hãy thêm từ mới</span>
+                        <p id="cardExample"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button onclick="prevCard()">⬅️ Trước</button>
+                <span id="cardCounter">0 / 0</span>
+                <button onclick="nextCard()">Sau ➡️</button>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: KIỂM TRA ================= -->
+        <div id="page-quiz" class="page">
+            <h2>📝 Kiểm tra</h2>
+
+            <div class="topic-section">
+                <div class="topic-label">Chủ đề:</div>
+                <div class="topic-chips" id="quizTopicChips"></div>
+            </div>
+
+            <div id="quizStart">
+                <button onclick="startQuiz()">Bắt đầu kiểm tra</button>
+            </div>
+
+            <div id="quizRunning" style="display:none;">
+                <div class="quiz-card">
+                    <div class="quiz-progress" id="quizProgress">Câu 1 / 10</div>
+                    <h2 id="quizWord">...</h2>
+                    <button class="speak-btn" onclick="speakQuizWord()">🔊</button>
+                    <input type="text" id="quizInput" placeholder="Nhập nghĩa tiếng Việt..."
+                           onkeydown="if(event.key==='Enter') checkAnswer()">
+                    <button onclick="checkAnswer()">✅ Kiểm tra</button>
+                    <p id="quizResult"></p>
+                    <button onclick="nextQuizQuestion()" id="nextQuizBtn" style="display:none;">Câu tiếp theo ➡️</button>
+                </div>
+            </div>
+
+            <div id="quizDone" style="display:none;">
+                <h3>🎉 Hoàn thành!</h3>
+                <p id="quizSummary"></p>
+                <div id="wrongList"></div>
+                <button onclick="retryWrong()" id="retryWrongBtn" style="display:none;">🔁 Kiểm tra lại từ sai</button>
+                <button onclick="startQuiz()">🔄 Làm lại từ đầu</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
